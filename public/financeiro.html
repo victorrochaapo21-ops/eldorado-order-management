@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Financeiro | Eldorado</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/financeiro.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>ELDORADO</h1>
+            <p>PANIFICADORA</p>
+        </div>
+
+        <nav>
+            <a href="/">Visão geral</a>
+            <a href="/nova-encomenda.html">Nova encomenda</a>
+            <a href="/encomendas.html">Encomendas</a>
+            <a href="/clientes.html">Clientes</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/financeiro.html" class="ativo">Financeiro</a>
+            <a href="/agenda.html">Agenda</a>
+            <a href="/historico.html" data-admin hidden>Histórico</a>
+            <a href="/configuracoes.html" data-admin hidden>Configurações</a>
+        </nav>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header>
+            <h1>Financeiro</h1>
+            <p>Controle de pagamentos das encomendas</p>
+        </header>
+
+        <section class="indicadores financeiro-indicadores">
+
+            <div class="card">
+                <p>Total em pedidos</p>
+                <h2 id="totalPedidos">R$ 0,00</h2>
+            </div>
+
+            <div class="card">
+                <p>Total recebido</p>
+                <h2 id="totalRecebido" class="valor-recebido">
+                    R$ 0,00
+                </h2>
+            </div>
+
+            <div class="card">
+                <p>Total a receber</p>
+                <h2 id="totalPendente" class="valor-pendente">
+                    R$ 0,00
+                </h2>
+            </div>
+
+        </section>
+
+        <section class="painel">
+
+            <div class="painel-header">
+
+                <h2>Pagamentos das encomendas</h2>
+
+                <button type="button"
+                        id="atualizar"
+                        class="btn-principal">
+                    Atualizar
+                </button>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="campo">
+
+                    <label for="pesquisa">Pesquisar</label>
+
+                    <input type="search"
+                           id="pesquisa"
+                           placeholder="Cliente, produto ou pedido">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroFinanceiro">
+                        Situação financeira
+                    </label>
+
+                    <select id="filtroFinanceiro">
+
+                        <option value="">Todas</option>
+                        <option>Entrada pendente</option>
+                        <option>Entrada recebida</option>
+                        <option>Quitado</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="totalResultados"></p>
+            <p id="mensagemLista" role="status"></p>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Produtos</th>
+                            <th>Total</th>
+                            <th>Recebido</th>
+                            <th>Saldo</th>
+                            <th>Situação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaFinanceiro"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <dialog id="modalPagamento">
+
+        <div class="modal-header">
+
+            <h2 id="tituloPagamento">
+                Gerenciar pagamento
+            </h2>
+
+            <button type="button"
+                    id="fecharModal"
+                    aria-label="Fechar">
+                &times;
+            </button>
+
+        </div>
+
+        <section class="secao-pagamento">
+
+            <h3>Produtos da encomenda</h3>
+
+            <p id="clientePagamento"></p>
+
+            <div id="produtosPagamento"></div>
+
+        </section>
+
+        <div id="resumoPagamento"
+             class="detalhes-grid">
+        </div>
+
+        <section class="secao-pagamento">
+
+            <h3>Registrar pagamento</h3>
+
+            <form id="formPagamento">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label for="valor">
+                            Valor recebido (R$)
+                        </label>
+
+                        <input type="number"
+                               id="valor"
+                               min="0.01"
+                               step="0.01"
+                               required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="formaPagamento">
+                            Forma de pagamento
+                        </label>
+
+                        <select id="formaPagamento" required>
+
+                            <option value="Pix">Pix</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                            <option value="Débito">Cartão de débito</option>
+                            <option value="Crédito">Cartão de crédito</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p id="mensagemPagamento" role="status"></p>
+
+                <div class="acoes-formulario">
+
+                    <button type="submit"
+                            id="registrarPagamento"
+                            class="btn-principal"
+                            disabled>
+
+                        Registrar pagamento
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="secao-pagamento">
+
+            <h3>Histórico de pagamentos</h3>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Forma de pagamento</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historicoPagamentos"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </dialog>
+
+    <script src="/auth.js"></script>
+    <script src="/financeiro.js"></script>
+
+</body>
+
+</html>

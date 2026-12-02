@@ -1,0 +1,126 @@
+html.verificando-sessao body {
+    visibility: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.config-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.config-indicadores h2 {
+    font-size: 26px;
+}
+
+.config-registros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.config-registros > div {
+    background: #f5f1e9;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e6dfd3;
+}
+
+.config-registros p {
+    color: #796d60;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.config-registros strong {
+    color: #493323;
+    font-size: 28px;
+}
+
+.config-painel {
+    margin-top: 20px;
+}
+
+.config-painel h2 {
+    margin-bottom: 12px;
+}
+
+.config-painel p {
+    color: #796d60;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.config-painel button {
+    margin-top: 12px;
+}
+
+.config-perigo {
+    border-left: 4px solid #b91c1c;
+}
+
+.config-perigo h2 {
+    color: #b91c1c;
+}
+
+.btn-config-perigo,
+.btn-config-producao {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-config-perigo {
+    background: #b91c1c;
+}
+
+.btn-config-producao {
+    background: #34734b;
+}
+
+.btn-config-perigo:hover {
+    background: #991b1b;
+}
+
+.btn-config-producao:hover {
+    background: #285b3b;
+}
+
+.config-painel button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#avisoLimpeza {
+    font-weight: bold;
+    color: #b91c1c;
+}
+
+#mensagemConfig {
+    position: sticky;
+    bottom: 15px;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+#mensagemConfig:empty {
+    display: none;
+}
+
+@media (max-width: 900px) {
+
+    .config-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+}

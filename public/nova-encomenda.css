@@ -1,0 +1,330 @@
+
+/* ========================================
+   SEGURANÇA VISUAL
+======================================== */
+
+html.verificando-sessao body {
+    visibility: hidden;
+}
+
+[data-admin][hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   CABEÇALHO DOS PRODUTOS
+======================================== */
+
+.cabecalho-itens {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 22px;
+
+}
+
+.cabecalho-itens h2 {
+
+    margin-bottom: 6px;
+
+}
+
+#contadorItens {
+
+    color: #777;
+
+    font-size: 14px;
+
+}
+
+/* ========================================
+   LISTA DE PRODUTOS
+======================================== */
+
+#listaItens {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+
+}
+
+.item-encomenda {
+
+    padding: 24px;
+
+    border: 1px solid #e4d8cb;
+
+    border-radius: 12px;
+
+    background: #fffdf9;
+
+}
+
+.cabecalho-produto {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding-bottom: 16px;
+
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid #e8ded3;
+
+}
+
+.titulo-item {
+
+    color: #795637;
+
+    font-size: 20px;
+
+    margin: 0;
+
+}
+
+/* ========================================
+   CAMPOS DOS PRODUTOS
+======================================== */
+
+.item-encomenda .campo {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    font-weight: 600;
+
+}
+
+.item-encomenda input,
+.item-encomenda select,
+.item-encomenda textarea {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px;
+
+    border: 1px solid #d8c9b9;
+
+    border-radius: 7px;
+
+    background: #fff;
+
+    color: #333;
+
+    font-size: 14px;
+
+    font-weight: normal;
+
+}
+
+.item-encomenda textarea {
+
+    resize: vertical;
+
+}
+
+.item-encomenda small {
+
+    color: #777;
+
+    font-size: 12px;
+
+    font-weight: normal;
+
+}
+
+/* ========================================
+   BOTÃO REMOVER
+======================================== */
+
+.btn-remover-item {
+
+    padding: 10px 15px;
+
+    background: #fff0f0;
+
+    color: #b91c1c;
+
+    border: 1px solid #efc2c2;
+
+    border-radius: 7px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+.btn-remover-item:hover:not(:disabled) {
+
+    background: #b91c1c;
+
+    color: #fff;
+
+}
+
+.btn-remover-item:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+}
+
+/* ========================================
+   SUBTOTAL
+======================================== */
+
+.subtotal-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    margin-top: 22px;
+
+    background: #f1e8dc;
+
+    border-radius: 8px;
+
+    color: #795637;
+
+}
+
+.valor-subtotal {
+
+    font-size: 22px;
+
+}
+
+/* ========================================
+   VALOR TOTAL DA ENCOMENDA
+======================================== */
+
+.total-encomenda {
+
+    padding: 25px;
+
+    margin: 20px 0;
+
+    background: #795637;
+
+    color: #fff;
+
+    border-radius: 10px;
+
+}
+
+.total-encomenda p {
+
+    font-size: 15px;
+
+    margin: 0 0 8px;
+
+    color: #f4e7d9;
+
+}
+
+.total-encomenda h2 {
+
+    font-size: 36px;
+
+    color: #fff;
+
+    margin: 0;
+
+}
+
+#valorEntrada {
+
+    color: #166534;
+
+}
+
+#mensagemForm {
+
+    font-weight: 600;
+
+    margin: 18px 0;
+
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .cabecalho-itens {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    .item-encomenda {
+
+        padding: 15px;
+
+    }
+
+    .item-encomenda .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .cabecalho-produto {
+
+        flex-wrap: wrap;
+
+    }
+
+    .subtotal-item {
+
+        flex-wrap: wrap;
+
+    }
+
+    .total-encomenda h2 {
+
+        font-size: 28px;
+
+    }
+
+    #adicionarProduto {
+
+        width: 100%;
+
+    }
+
+}

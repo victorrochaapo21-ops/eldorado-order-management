@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Configurações | Eldorado</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/configuracoes.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>ELDORADO</h1>
+            <p>PANIFICADORA</p>
+        </div>
+
+        <nav>
+
+            <a href="/">Visão geral</a>
+
+            <a href="/nova-encomenda.html">
+                Nova encomenda
+            </a>
+
+            <a href="/encomendas.html">Encomendas</a>
+            <a href="/clientes.html">Clientes</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/financeiro.html">Financeiro</a>
+            <a href="/agenda.html">Agenda</a>
+
+            <a href="/historico.html" data-admin hidden>
+                Histórico
+            </a>
+
+            <a href="/configuracoes.html"
+               class="ativo" data-admin hidden>
+                Configurações
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="conteudo" id="painelAdmin" hidden>
+
+        <header>
+
+            <h1>Configurações administrativas</h1>
+
+            <p>Gerenciamento e manutenção do sistema</p>
+
+        </header>
+
+        <section class="indicadores config-indicadores">
+
+            <div class="card">
+                <p>Modo do sistema</p>
+                <h2 id="modoSistema">---</h2>
+            </div>
+
+            <div class="card">
+                <p>Banco de dados</p>
+                <h2 id="statusBanco">---</h2>
+            </div>
+
+            <div class="card">
+                <p>Funcionários</p>
+                <h2 id="totalFuncionarios">0</h2>
+            </div>
+
+        </section>
+
+        <section class="painel">
+
+            <h2>Informações do banco de dados</h2>
+
+            <div class="config-registros">
+
+                <div>
+                    <p>Clientes</p>
+                    <strong id="totalClientes">0</strong>
+                </div>
+
+                <div>
+                    <p>Produtos</p>
+                    <strong id="totalProdutos">0</strong>
+                </div>
+
+                <div>
+                    <p>Encomendas</p>
+                    <strong id="totalEncomendas">0</strong>
+                </div>
+
+                <div>
+                    <p>Pagamentos</p>
+                    <strong id="totalPagamentos">0</strong>
+                </div>
+
+                <div>
+                    <p>Histórico</p>
+                    <strong id="totalHistorico">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="painel config-painel">
+
+            <h2>Backup do sistema</h2>
+
+            <p>
+                Crie uma cópia de segurança do banco
+                de dados da panificadora.
+            </p>
+
+            <button id="btnBackup"
+                    class="btn-principal" disabled>
+
+                Realizar backup
+
+            </button>
+
+        </section>
+
+        <section class="painel config-painel config-perigo">
+
+            <h2>Limpeza de dados de teste</h2>
+
+            <p>
+                Exclui todas as encomendas, pagamentos
+                e registros anteriores do histórico.
+            </p>
+
+            <p>
+                Clientes, produtos e funcionários
+                serão preservados.
+            </p>
+
+            <p id="avisoLimpeza"></p>
+
+            <button id="btnLimpar"
+                    class="btn-config-perigo" disabled>
+
+                Limpar dados de teste
+
+            </button>
+
+        </section>
+
+        <section class="painel config-painel">
+
+            <h2>Modo de produção</h2>
+
+            <p>
+                Ativa o sistema para uso empresarial
+                e bloqueia a limpeza geral dos dados.
+            </p>
+
+            <button id="btnProducao"
+                    class="btn-config-producao" disabled>
+
+                Ativar modo de produção
+
+            </button>
+
+        </section>
+
+        <p id="mensagemConfig" role="status"></p>
+
+    </main>
+
+    <script src="/auth.js"></script>
+    <script src="/configuracoes.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Histórico | Eldorado</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        html.verificando-sessao body {
+            visibility: hidden;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>ELDORADO</h1>
+            <p>PANIFICADORA</p>
+        </div>
+
+        <nav>
+
+            <a href="/">Visão geral</a>
+
+            <a href="/nova-encomenda.html">
+                Nova encomenda
+            </a>
+
+            <a href="/encomendas.html">Encomendas</a>
+
+            <a href="/clientes.html">Clientes</a>
+
+            <a href="/produtos.html">Produtos</a>
+
+            <a href="/financeiro.html">Financeiro</a>
+
+            <a href="/agenda.html">Agenda</a>
+
+            <a href="/historico.html"
+               class="ativo"
+               data-admin hidden>
+                Histórico
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="conteudo" id="conteudoHistorico" hidden>
+
+        <header>
+
+            <h1>Histórico de operações</h1>
+
+            <p>
+                Acompanhe as atividades realizadas
+                pelos funcionários da panificadora.
+            </p>
+
+        </header>
+
+        <!-- INDICADORES -->
+
+        <section class="historico-indicadores">
+
+            <div class="historico-card">
+
+                <span>Operações carregadas</span>
+
+                <strong id="totalOperacoes">0</strong>
+
+            </div>
+
+            <div class="historico-card">
+
+                <span>Operações hoje</span>
+
+                <strong id="operacoesHoje">0</strong>
+
+            </div>
+
+            <div class="historico-card">
+
+                <span>Funcionários no histórico</span>
+
+                <strong id="totalFuncionarios">0</strong>
+
+            </div>
+
+            <div class="historico-card">
+
+                <span>Operações financeiras</span>
+
+                <strong id="operacoesFinanceiras">0</strong>
+
+            </div>
+
+        </section>
+
+        <!-- FILTROS -->
+
+        <section class="painel">
+
+            <h2>Filtros de pesquisa</h2>
+
+            <div class="historico-filtros">
+
+                <div class="campo">
+
+                    <label for="pesquisaHistorico">
+                        Pesquisar
+                    </label>
+
+                    <input type="search"
+                           id="pesquisaHistorico"
+                           placeholder="Nome, operação ou ID">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroFuncionario">
+                        Funcionário
+                    </label>
+
+                    <select id="filtroFuncionario">
+                        <option value="">Todos</option>
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroModulo">
+                        Módulo
+                    </label>
+
+                    <select id="filtroModulo">
+
+                        <option value="">Todos</option>
+
+                        <option value="Encomendas">
+                            Encomendas
+                        </option>
+
+                        <option value="Financeiro">
+                            Financeiro
+                        </option>
+
+                        <option value="Clientes">
+                            Clientes
+                        </option>
+
+                        <option value="Produtos">
+                            Produtos
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroOperacao">
+                        Operação
+                    </label>
+
+                    <select id="filtroOperacao">
+                        <option value="">Todas</option>
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="dataInicial">
+                        Data inicial
+                    </label>
+
+                    <input type="date" id="dataInicial">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="dataFinal">
+                        Data final
+                    </label>
+
+                    <input type="date" id="dataFinal">
+
+                </div>
+
+            </div>
+
+            <div class="acoes-formulario">
+
+                <button type="button"
+                        id="limparFiltros"
+                        class="btn-secundario">
+                    Limpar filtros
+                </button>
+
+                <button type="button"
+                        id="atualizarHistorico"
+                        class="btn-principal">
+                    Atualizar histórico
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- TABELA -->
+
+        <section class="painel">
+
+            <div class="painel-header">
+
+                <h2>Registro de atividades</h2>
+
+                <span id="totalResultados"></span>
+
+            </div>
+
+            <p id="mensagemHistorico" role="status"></p>
+
+            <div class="tabela-container">
+
+                <table class="tabela-historico">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Data e hora</th>
+                            <th>Funcionário</th>
+                            <th>Módulo</th>
+                            <th>Operação</th>
+                            <th>Registro</th>
+                            <th>Descrição</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tabelaHistorico"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/auth.js"></script>
+    <script src="/historico.js"></script>
+
+</body>
+
+</html>

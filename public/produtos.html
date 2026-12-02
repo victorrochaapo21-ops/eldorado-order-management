@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+    <style>
+    html.verificando-sessao body {
+        visibility: hidden;
+    }
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Produtos | Eldorado</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>ELDORADO</h1>
+            <p>PANIFICADORA</p>
+        </div>
+
+        <nav>
+            <a href="/">Visão geral</a>
+            <a href="/nova-encomenda.html">Nova encomenda</a>
+            <a href="/encomendas.html">Encomendas</a>
+            <a href="/clientes.html">Clientes</a>
+            <a href="/produtos.html" class="ativo">Produtos</a>
+            <button disabled>Financeiro</button>
+            <a href="/agenda.html">Agenda</a>
+            <a href="/historico.html" data-admin hidden>
+    Histórico
+</a>
+        </nav>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header>
+            <h1>Produtos</h1>
+            <p>Gerencie o catálogo da panificadora</p>
+        </header>
+
+        <section class="painel formulario">
+
+            <h2 id="tituloFormulario">Cadastrar produto</h2>
+
+            <form id="formProduto">
+
+                <input type="hidden" id="produtoId">
+
+                <div class="form-grid produtos-grid">
+
+                    <div class="campo">
+                        <label for="nome">Nome do produto *</label>
+                        <input type="text" id="nome"
+                               placeholder="Ex.: Bolo Confeitado"
+                               required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoria">Categoria *</label>
+
+                        <input id="categoria"
+                               list="categorias"
+                               placeholder="Selecione ou digite"
+                               required>
+
+                        <datalist id="categorias">
+                            <option value="Bolos">
+                            <option value="Tortas">
+                            <option value="Salgados">
+                            <option value="Doces">
+                            <option value="Pães">
+                            <option value="Kits Festa">
+                            <option value="Outros">
+                        </datalist>
+                    </div>
+
+                    <div class="campo">
+                        <label for="preco">Preço base (R$) *</label>
+                        <input type="number" id="preco"
+                               min="0.01" step="0.01"
+                               placeholder="0,00" required>
+                    </div>
+
+                </div>
+
+                <p id="mensagemProduto" role="status"></p>
+
+                <div class="acoes-formulario">
+
+                    <button type="button"
+                            id="cancelarEdicao"
+                            class="btn-secundario" hidden>
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            id="salvarProduto"
+                            class="btn-principal">
+                        Salvar produto
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="painel">
+
+            <div class="painel-header">
+
+                <h2>Produtos cadastrados</h2>
+
+                <div class="campo">
+                    <input type="search"
+                           id="pesquisaProduto"
+                           placeholder="Pesquisar produto...">
+                </div>
+
+            </div>
+
+            <p id="totalProdutos"></p>
+            <p id="mensagemLista" role="status"></p>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Preço base</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaProdutos"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="produtos.js"></script>
+
+</body>
+</html>
+    <script src="produtos.js"></script>
+    <script src="/auth.js"></script>
+
+</body>
+</html>

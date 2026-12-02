@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #302219,
+        #785334,
+        #493020
+    );
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px #00000040;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo h1 {
+    color: #785334;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+.logo p {
+    color: #88786a;
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin-top: 8px;
+}
+
+.divisor {
+    height: 1px;
+    background: #e8e0d5;
+    margin-bottom: 25px;
+}
+
+.apresentacao {
+    margin-bottom: 30px;
+}
+
+.apresentacao h2 {
+    font-size: 26px;
+    color: #493020;
+    margin-bottom: 8px;
+}
+
+.apresentacao p {
+    font-size: 14px;
+    color: #88786a;
+    line-height: 1.5;
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #493020;
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ded6ca;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #faf8f4;
+    outline: none;
+    transition: 0.2s;
+}
+
+.campo input:focus {
+    border-color: #785334;
+    box-shadow: 0 0 0 3px #78533420;
+}
+
+.campo-senha {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.campo-senha input {
+    padding-right: 85px;
+}
+
+.mostrar-senha {
+    position: absolute;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #785334;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 15px;
+    background: #785334;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-login:hover:not(:disabled) {
+    background: #493020;
+}
+
+.btn-login:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#mensagem {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.erro {
+    color: #b91c1c;
+}
+
+.sucesso {
+    color: #166534;
+}
+
+footer {
+    border-top: 1px solid #e8e0d5;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 12px;
+    color: #88786a;
+    margin-bottom: 10px;
+}
+
+footer small {
+    font-size: 11px;
+    color: #999;
+}
+
+@media (max-width: 480px) {
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .logo h1 {
+        font-size: 30px;
+    }
+
+}

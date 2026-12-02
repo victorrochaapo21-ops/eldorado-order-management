@@ -1,0 +1,532 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f1ede6;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.barra-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #785334;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-whatsapp {
+    background: #16803d;
+}
+
+#comprovante {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    margin: auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 25px #00000015;
+}
+
+.cabecalho {
+    text-align: center;
+}
+
+.cabecalho h1 {
+    color: #785334;
+    font-size: 36px;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.subtitulo {
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 15px 0;
+    color: #493020;
+}
+
+#numeroPedido {
+    font-size: 30px;
+}
+
+hr {
+    border: none;
+    border-top: 1px dashed #aaa;
+    margin: 18px 0;
+}
+
+p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.linha-dado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin: 9px 0;
+    font-size: 13px;
+}
+
+.linha-dado strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.retirada {
+    background: #f5f1e9;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.retirada p {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.retirada h2 {
+    font-size: 24px;
+    color: #493020;
+}
+
+#situacaoFinanceira {
+    text-align: center;
+    padding: 10px;
+    background: #f1ede6;
+    border-radius: 5px;
+}
+
+.quitado {
+    color: #166534 !important;
+}
+
+.pendente {
+    color: #b45309 !important;
+}
+
+footer {
+    text-align: center;
+    color: #785334;
+    font-size: 13px;
+}
+
+footer small {
+    color: #777;
+}
+
+#mensagem {
+    text-align: center;
+    color: #b91c1c;
+}
+
+/* Configuração da impressão */
+
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@media print {
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .barra-acoes,
+    #mensagem {
+        display: none !important;
+    }
+
+    #comprovante {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        border-radius: 0;
+        max-width: 100mm;
+        margin: 0 auto;
+        padding: 15px;
+    }
+
+    section,
+    footer {
+        break-inside: avoid;
+    }
+
+    * {
+        color: black !important;
+    }
+
+}
+
+/* ========================================
+   COMPROVANTE COM MÚLTIPLOS PRODUTOS
+======================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+#comprovante {
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+
+}
+
+#statusPedido {
+
+    margin: 10px 0;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+/* CABEÇALHO DOS PRODUTOS */
+
+.cabecalho-produtos {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+}
+
+.cabecalho-produtos h3 {
+
+    margin: 0;
+
+}
+
+#quantidadeItens {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    padding: 5px 10px;
+
+    background: #f1e8dc;
+
+    color: #795637;
+
+    border-radius: 5px;
+
+}
+
+/* PRODUTOS INDIVIDUAIS */
+
+#dadosProduto {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+.produto-comprovante {
+
+    border: 1px solid #ded5ca;
+
+    border-radius: 7px;
+
+    padding: 15px;
+
+    background: #fffdf9;
+
+    break-inside: avoid;
+
+    page-break-inside: avoid;
+
+}
+
+.produto-cabecalho {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding-bottom: 10px;
+
+    margin-bottom: 10px;
+
+    border-bottom: 1px dashed #bdb3a6;
+
+}
+
+.produto-cabecalho h4 {
+
+    font-size: 15px;
+
+    margin: 0;
+
+    color: #493323;
+
+    overflow-wrap: anywhere;
+
+}
+
+.produto-valor {
+
+    font-size: 15px;
+
+    white-space: nowrap;
+
+    color: #795637;
+
+}
+
+.produto-comprovante .linha-dado {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 4px 0;
+
+}
+
+.produto-comprovante .linha-dado strong {
+
+    text-align: right;
+
+    max-width: 65%;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* TOTAL DOS PRODUTOS */
+
+.total-produtos {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 15px 0;
+
+    margin-top: 12px;
+
+    border-top: 2px solid #795637;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+#totalProdutos {
+
+    color: #795637;
+
+    white-space: nowrap;
+
+}
+
+/* ENCOMENDA CANCELADA */
+
+.aviso-cancelamento {
+
+    border: 2px solid #b91c1c;
+
+    color: #b91c1c;
+
+    padding: 12px;
+
+    text-align: center;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+}
+
+#situacaoFinanceira.cancelado {
+
+    color: #b91c1c;
+
+    text-align: center;
+
+}
+
+/* RESPONSIVIDADE */
+
+@media screen and (max-width: 600px) {
+
+    .produto-comprovante {
+
+        padding: 10px;
+
+    }
+
+    .produto-cabecalho {
+
+        flex-wrap: wrap;
+
+    }
+
+    .total-produtos {
+
+        font-size: 14px;
+
+    }
+
+}
+
+/* ========================================
+   IMPRESSÃO E PDF
+======================================== */
+
+@media print {
+
+    body {
+
+        background: #ffffff !important;
+
+        margin: 0;
+
+    }
+
+    .barra-acoes,
+
+    #mensagem {
+
+        display: none !important;
+
+    }
+
+    #comprovante {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 5mm !important;
+
+        box-shadow: none !important;
+
+        border: none !important;
+
+    }
+
+    .produto-comprovante {
+
+        background: #ffffff !important;
+
+        border: 1px solid #999;
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+    .produto-cabecalho h4,
+
+    .produto-valor,
+
+    #totalProdutos {
+
+        color: #000000 !important;
+
+    }
+
+    .retirada,
+
+    .total-produtos,
+
+    footer {
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+    #quantidadeItens {
+
+        background: transparent !important;
+
+        color: #000000 !important;
+
+    }
+
+    h3,
+
+    h4 {
+
+        break-after: avoid;
+
+        page-break-after: avoid;
+
+    }
+
+}
+

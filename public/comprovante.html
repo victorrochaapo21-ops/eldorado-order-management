@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Comprovante | Eldorado</title>
+
+    <link rel="stylesheet" href="/comprovante.css">
+
+    <style>
+
+        html.verificando-sessao body {
+            visibility: hidden;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="barra-acoes">
+
+        <button type="button" id="voltar">
+            Voltar
+        </button>
+
+        <button type="button" id="imprimir" disabled>
+            Imprimir / PDF
+        </button>
+
+        <button type="button"
+                id="whatsapp"
+                class="btn-whatsapp"
+                disabled>
+
+            Enviar pelo WhatsApp
+
+        </button>
+
+    </div>
+
+    <p id="mensagem" role="status"></p>
+
+    <main id="comprovante" hidden>
+
+        <!-- CABEÇALHO -->
+
+        <header class="cabecalho">
+
+            <h1>ELDORADO</h1>
+
+            <p class="subtitulo">PANIFICADORA</p>
+
+            <hr>
+
+            <h2>COMPROVANTE DE ENCOMENDA</h2>
+
+            <h2 id="numeroPedido"></h2>
+
+            <p id="statusPedido"></p>
+
+        </header>
+
+        <p id="avisoCancelamento"
+           class="aviso-cancelamento"
+           hidden>
+
+            ENCOMENDA CANCELADA
+
+        </p>
+
+        <hr>
+
+        <!-- CLIENTE -->
+
+        <section>
+
+            <h3>Dados do cliente</h3>
+
+            <div id="dadosCliente"></div>
+
+        </section>
+
+        <hr>
+
+        <!-- PRODUTOS -->
+
+        <section>
+
+            <div class="cabecalho-produtos">
+
+                <h3>Produtos da encomenda</h3>
+
+                <span id="quantidadeItens"></span>
+
+            </div>
+
+            <div id="dadosProduto"></div>
+
+            <div class="total-produtos">
+
+                <span>Total dos produtos</span>
+
+                <strong id="totalProdutos">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- RETIRADA -->
+
+        <section class="retirada">
+
+            <p>DATA E HORÁRIO DA RETIRADA</p>
+
+            <h2 id="dataRetirada"></h2>
+
+            <h2 id="horaRetirada"></h2>
+
+        </section>
+
+        <hr>
+
+        <!-- FINANCEIRO -->
+
+        <section>
+
+            <h3>Informações financeiras</h3>
+
+            <div id="dadosFinanceiros"></div>
+
+            <h3 id="situacaoFinanceira"></h3>
+
+        </section>
+
+        <hr>
+
+        <!-- INFORMAÇÕES IMPORTANTES -->
+
+        <section>
+
+            <h3>Informações importantes</h3>
+
+            <p>
+                50% de entrada e o saldo restante na retirada.
+            </p>
+
+            <p>
+                Confira todos os produtos, quantidades,
+                personalizações e horários da encomenda.
+            </p>
+
+        </section>
+
+        <hr>
+
+        <!-- RODAPÉ -->
+
+        <footer>
+
+            <strong>Obrigado pela preferência!</strong>
+
+            <p>Panificadora Eldorado</p>
+
+            <p id="dataEmissao"></p>
+
+            <small>Comprovante não fiscal</small>
+
+        </footer>
+
+    </main>
+
+    <script src="/auth.js"></script>
+
+    <script src="/comprovante.js"></script>
+
+</body>
+
+</html>

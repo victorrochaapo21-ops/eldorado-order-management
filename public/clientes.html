@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+    <style>
+    html.verificando-sessao body {
+        visibility: hidden;
+    }
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Clientes | Eldorado</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="/auth.js"></script>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>ELDORADO</h1>
+            <p>PANIFICADORA</p>
+        </div>
+
+        <nav>
+            <a href="/">Visão geral</a>
+
+            <a href="/nova-encomenda.html">
+                Nova encomenda
+            </a>
+
+            <a href="/encomendas.html">Encomendas</a>
+
+            <a href="/clientes.html" class="ativo">
+                Clientes
+            </a>
+
+            <a href="/produtos.html">Produtos</a>
+            <a href="/financeiro.html">Financeiro</a>
+            <a href="/agenda.html">Agenda</a>
+            <a href="/historico.html" data-admin hidden>
+    Histórico
+</a>
+        </nav>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header>
+            <h1>Clientes</h1>
+            <p>Gerencie os clientes da padaria</p>
+        </header>
+
+        <section class="painel formulario">
+
+            <h2 id="tituloFormulario">
+                Cadastrar cliente
+            </h2>
+
+            <form id="formCliente">
+
+                <input type="hidden" id="clienteId">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="nome">Nome completo *</label>
+
+                        <input type="text" id="nome"
+                               placeholder="Nome do cliente"
+                               required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">
+                            Telefone / WhatsApp *
+                        </label>
+
+                        <input type="tel" id="telefone"
+                               placeholder="(91) 99999-9999"
+                               maxlength="15" required>
+                    </div>
+
+                </div>
+
+                <p id="mensagemCliente" role="status"></p>
+
+                <div class="acoes-formulario">
+
+                    <button type="button"
+                            id="cancelarEdicao"
+                            class="btn-secundario"
+                            hidden>
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            id="salvarCliente"
+                            class="btn-principal">
+                        Salvar cliente
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="painel">
+
+            <div class="painel-header">
+
+                <h2>Clientes cadastrados</h2>
+
+                <div class="campo">
+                    <input type="search"
+                           id="pesquisaCliente"
+                           placeholder="Pesquisar nome ou telefone">
+                </div>
+
+            </div>
+
+            <p id="totalClientes"></p>
+            <p id="mensagemLista" role="status"></p>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Telefone</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaClientes"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="clientes.js"></script>
+
+</body>
+</html>
+    <script src="clientes.js"></script>
+    <script src="/auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+
+html.verificando-sessao body {
+    visibility: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#tituloMes {
+    text-transform: capitalize;
+}
+
+#resumoAgenda {
+    font-size: 13px;
+    color: #88786a;
+    margin: 15px 0;
+}
+
+.pedido-agenda {
+    align-items: flex-start;
+}
+
+.dados-agenda {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.contador-itens-agenda {
+    color: #785334;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.produtos-agenda {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.produto-agenda {
+    background: #faf8f4;
+    border: 1px solid #e4dcd0;
+    border-left: 4px solid #785334;
+    border-radius: 6px;
+    padding: 14px;
+    overflow-wrap: anywhere;
+}
+
+.produto-agenda h4 {
+    color: #493020;
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+.produto-agenda p {
+    font-size: 13px;
+    margin: 5px 0;
+    white-space: pre-wrap;
+}
+
+.subtotal-agenda {
+    color: #785334;
+    font-weight: bold;
+    margin-top: 10px !important;
+}
+
+.total-pedido-agenda {
+    font-weight: bold;
+    color: #493020;
+    padding: 10px 0;
+}
+
+.acoes-pedido-agenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.acoes-pedido-agenda a {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.status-agenda.entregue {
+    color: #166534;
+    background: #dcfce7;
+}
+
+#mensagemAgenda {
+    color: #b91c1c;
+}
+
+@media screen and (max-width: 700px) {
+
+    .pedido-agenda {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .dados-agenda {
+        width: 100%;
+    }
+
+    .produto-agenda {
+        padding: 10px;
+    }
+
+}
+
+@page {
+    size: A4;
+    margin: 10mm;
+}
+
+@media print {
+
+    body {
+        display: block !important;
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .sidebar,
+    .agenda-indicadores,
+    .painel-calendario,
+    .filtros-agenda,
+    .acoes-pedido-agenda,
+    #imprimirAgenda,
+    #mensagemAgenda {
+        display: none !important;
+    }
+
+    .conteudo {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .painel-lista-agenda {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .pedido-agenda {
+        display: block !important;
+        border: 1px solid #999;
+        padding: 12px;
+        margin-bottom: 15px;
+        background: white !important;
+        break-inside: auto;
+    }
+
+    .produto-agenda {
+        background: white !important;
+        border: 1px solid #aaa;
+        break-inside: avoid;
+    }
+
+    .horario-agenda {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .status-agenda {
+        display: inline-block;
+        margin-top: 10px;
+        border: 1px solid #999;
+    }
+
+    h3,
+    h4 {
+        break-after: avoid;
+    }
+
+    * {
+        color: black !important;
+    }
+
+}

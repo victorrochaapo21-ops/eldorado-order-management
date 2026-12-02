@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Agenda | Eldorado</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/agenda.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>ELDORADO</h1>
+            <p>PANIFICADORA</p>
+        </div>
+
+        <nav>
+            <a href="/">Visão geral</a>
+            <a href="/nova-encomenda.html">Nova encomenda</a>
+            <a href="/encomendas.html">Encomendas</a>
+            <a href="/clientes.html">Clientes</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/financeiro.html">Financeiro</a>
+            <a href="/agenda.html" class="ativo">Agenda</a>
+            <a href="/historico.html" data-admin hidden>Histórico</a>
+            <a href="/configuracoes.html" data-admin hidden>Configurações</a>
+        </nav>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header>
+            <h1>Agenda de retiradas</h1>
+            <p>Organização das encomendas da panificadora</p>
+        </header>
+
+        <section class="indicadores agenda-indicadores">
+
+            <div class="card">
+                <p>Retiradas no dia</p>
+                <h2 id="totalDia">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Em produção</p>
+                <h2 id="totalProducao">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Prontos</p>
+                <h2 id="totalProntos">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Atrasados (geral)</p>
+                <h2 id="totalAtrasados"
+                    class="valor-atrasado">0</h2>
+            </div>
+
+        </section>
+
+        <section class="painel painel-calendario">
+
+            <div class="calendario-header">
+
+                <button type="button"
+                        id="mesAnterior"
+                        class="btn-calendario"
+                        aria-label="Mês anterior">
+                    &#10094;
+                </button>
+
+                <h2 id="tituloMes"></h2>
+
+                <button type="button"
+                        id="proximoMes"
+                        class="btn-calendario"
+                        aria-label="Próximo mês">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <div class="agenda-acoes">
+
+                <button type="button"
+                        id="botaoHoje"
+                        class="btn-principal">
+                    Hoje
+                </button>
+
+                <button type="button"
+                        id="atualizarAgenda"
+                        class="btn-editar">
+                    Atualizar
+                </button>
+
+            </div>
+
+            <div class="calendario-semana">
+                <span>Dom</span>
+                <span>Seg</span>
+                <span>Ter</span>
+                <span>Qua</span>
+                <span>Qui</span>
+                <span>Sex</span>
+                <span>Sáb</span>
+            </div>
+
+            <div id="calendario"
+                 class="calendario-grid">
+            </div>
+
+            <div class="agenda-legenda">
+
+                <span>● Possui encomendas</span>
+
+                <span class="valor-atrasado">
+                    ● Possui atrasos
+                </span>
+
+            </div>
+
+        </section>
+
+        <section class="painel painel-lista-agenda">
+
+            <div class="painel-header">
+
+                <h2 id="tituloDia">
+                    Encomendas do dia
+                </h2>
+
+                <button type="button"
+                        id="imprimirAgenda"
+                        class="btn-principal"
+                        disabled>
+
+                    Imprimir agenda
+
+                </button>
+
+            </div>
+
+            <div class="form-grid filtros-agenda">
+
+                <div class="campo">
+
+                    <label for="pesquisaAgenda">
+                        Pesquisar
+                    </label>
+
+                    <input type="search"
+                           id="pesquisaAgenda"
+                           placeholder="Cliente, produto ou pedido">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroStatusAgenda">
+                        Status
+                    </label>
+
+                    <select id="filtroStatusAgenda">
+
+                        <option value="">Todos</option>
+                        <option>Pendente</option>
+                        <option>Confirmado</option>
+                        <option>Em produção</option>
+                        <option>Pronto</option>
+                        <option>Entregue</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="resumoAgenda"></p>
+
+            <p id="mensagemAgenda" role="status"></p>
+
+            <div id="listaAgenda"></div>
+
+        </section>
+
+    </main>
+
+    <script src="/auth.js"></script>
+    <script src="/agenda.js"></script>
+
+</body>
+
+</html>

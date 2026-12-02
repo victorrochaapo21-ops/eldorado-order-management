@@ -1,0 +1,581 @@
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html.verificando-sessao body {
+    visibility: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f1ede6;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.barra-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 20px;
+    background: #785334;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover:not(:disabled) {
+    background: #493020;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   FICHA PRINCIPAL
+======================================== */
+
+#fichaProducao {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px #00000015;
+    overflow-wrap: anywhere;
+}
+
+.cabecalho {
+    text-align: center;
+}
+
+.cabecalho h1 {
+    color: #785334;
+    font-size: 38px;
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+.subtitulo {
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+#numeroPedido {
+    font-size: 30px;
+    color: #493020;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+h3 {
+    color: #493020;
+    font-size: 16px;
+    margin: 18px 0;
+}
+
+h4 {
+    color: #493020;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px dashed #aaa;
+    margin: 22px 0;
+}
+
+/* ========================================
+   RETIRADA
+======================================== */
+
+.retirada {
+    background: #f2ede5;
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.retirada p {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.retirada h2 {
+    color: #493020;
+    font-size: 26px;
+    margin: 8px 0;
+}
+
+/* ========================================
+   INFORMAÇÕES
+======================================== */
+
+.dados-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dado {
+    background: #faf8f4;
+    padding: 12px;
+    border: 1px solid #e4dcd0;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.dado span {
+    display: block;
+    font-size: 12px;
+    color: #88786a;
+    margin-bottom: 7px;
+}
+
+.dado strong {
+    font-size: 16px;
+    color: #493020;
+}
+
+/* ========================================
+   AVISOS DE STATUS
+======================================== */
+
+.aviso-status {
+    padding: 15px;
+    border: 2px solid;
+    border-radius: 7px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.aviso-cancelado {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+.aviso-pendente {
+    color: #92400e;
+    background: #fffbeb;
+}
+
+.aviso-entregue {
+    color: #166534;
+    background: #f0fdf4;
+}
+
+/* ========================================
+   PROGRESSO GERAL
+======================================== */
+
+.progresso-geral {
+    padding: 18px;
+    background: #faf8f4;
+    border: 1px solid #e4dcd0;
+    border-radius: 8px;
+}
+
+.cabecalho-progresso {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.cabecalho-progresso h3 {
+    margin: 0;
+}
+
+#percentualProgresso {
+    color: #34734b;
+    font-size: 22px;
+}
+
+.barra-progresso {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progresso {
+    height: 100%;
+    width: 0;
+    background: #34734b;
+    transition: width 0.3s;
+}
+
+#textoProgresso {
+    font-size: 13px;
+    color: #88786a;
+}
+
+.aviso-checklist {
+    font-size: 12px;
+    color: #88786a;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* ========================================
+   LISTA DE PRODUTOS
+======================================== */
+
+.cabecalho-produtos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.cabecalho-produtos h3 {
+    margin: 0;
+}
+
+#quantidadeItens {
+    background: #f2ede5;
+    color: #785334;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#listaProdutos {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.produto-producao {
+    border: 1px solid #ded6ca;
+    border-radius: 9px;
+    padding: 20px;
+    background: #fffdf9;
+}
+
+.cabecalho-produto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 15px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e4dcd0;
+}
+
+.cabecalho-produto h3 {
+    font-size: 20px;
+    margin: 0;
+    color: #785334;
+}
+
+.situacao-produto {
+    background: #e5e7eb;
+    color: #555;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.situacao-produto.em-andamento {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.situacao-produto.finalizado {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* ========================================
+   INSTRUÇÕES INDIVIDUAIS
+======================================== */
+
+.instrucao-produto {
+    margin-top: 18px;
+}
+
+.campo-destaque,
+.campo-mensagem {
+    padding: 15px;
+    border: 1px solid #ded6ca;
+    border-radius: 7px;
+    background: #faf8f4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.campo-mensagem {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #493020;
+}
+
+/* ========================================
+   CHECKLIST INDIVIDUAL
+======================================== */
+
+.checklist-produto {
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px dashed #bdb3a6;
+}
+
+.cabecalho-checklist {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.cabecalho-checklist h4 {
+    margin: 0;
+}
+
+.contador-etapas {
+    color: #785334;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.item-checklist {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.item-checklist input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    accent-color: #34734b;
+}
+
+.item-checklist.concluido span {
+    text-decoration: line-through;
+    color: #34734b;
+}
+
+/* ========================================
+   RESPONSÁVEL PELA PRODUÇÃO
+======================================== */
+
+section > label {
+    display: block;
+    margin: 12px 0 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ded6ca;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.assinatura {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.linha-assinatura {
+    border-top: 1px solid #333;
+    max-width: 350px;
+    margin: auto;
+}
+
+.assinatura p {
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #785334;
+}
+
+#mensagem {
+    text-align: center;
+    color: #b91c1c;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    #fichaProducao {
+        padding: 20px;
+    }
+
+    .dados-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .produto-producao {
+        padding: 12px;
+    }
+
+    .cabecalho-produto h3 {
+        font-size: 17px;
+    }
+
+    .cabecalho h1 {
+        font-size: 30px;
+    }
+
+    .retirada h2 {
+        font-size: 22px;
+    }
+
+}
+
+/* ========================================
+   IMPRESSÃO A4
+======================================== */
+
+@page {
+    size: A4;
+    margin: 10mm;
+}
+
+@media print {
+
+    body {
+        padding: 0;
+        background: white;
+        font-size: 12px;
+    }
+
+    .barra-acoes,
+    #mensagem,
+    .barra-progresso,
+    .aviso-checklist {
+        display: none !important;
+    }
+
+    #fichaProducao {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .dados-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .dado,
+    .retirada,
+    .campo-destaque,
+    .campo-mensagem,
+    .progresso-geral {
+        background: white;
+        padding: 8px;
+    }
+
+    #listaProdutos {
+        display: block;
+    }
+
+    .produto-producao {
+        background: white;
+        border: 1px solid #999;
+        padding: 12px;
+        margin-bottom: 15px;
+        break-inside: auto;
+    }
+
+    .cabecalho-produto,
+    .cabecalho-checklist {
+        break-after: avoid;
+    }
+
+    .dados-grid,
+    .instrucao-produto,
+    .item-checklist,
+    .retirada,
+    .secao-responsavel,
+    footer {
+        break-inside: avoid;
+    }
+
+    .item-checklist {
+        padding: 5px 0;
+        font-size: 12px;
+    }
+
+    .situacao-produto,
+    #quantidadeItens {
+        background: transparent !important;
+        border: 1px solid #999;
+    }
+
+    h3,
+    h4 {
+        margin: 10px 0;
+        break-after: avoid;
+    }
+
+    hr {
+        margin: 12px 0;
+    }
+
+    * {
+        color: black !important;
+    }
+
+}

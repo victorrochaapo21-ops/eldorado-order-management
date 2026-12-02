@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Encomendas | Eldorado</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/encomendas.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>ELDORADO</h1>
+            <p>PANIFICADORA</p>
+        </div>
+
+        <nav>
+
+            <a href="/">Visão geral</a>
+
+            <a href="/nova-encomenda.html">
+                Nova encomenda
+            </a>
+
+            <a href="/encomendas.html" class="ativo">
+                Encomendas
+            </a>
+
+            <a href="/clientes.html">Clientes</a>
+
+            <a href="/produtos.html">Produtos</a>
+
+            <a href="/financeiro.html">Financeiro</a>
+
+            <a href="/agenda.html">Agenda</a>
+
+            <a href="/historico.html" data-admin hidden>
+                Histórico
+            </a>
+
+            <a href="/configuracoes.html" data-admin hidden>
+                Configurações
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header class="cabecalho-pagina">
+
+            <div>
+
+                <h1>Encomendas</h1>
+
+                <p>Acompanhe os pedidos da panificadora</p>
+
+            </div>
+
+            <a href="/nova-encomenda.html"
+               class="btn-principal">
+
+                + Nova encomenda
+
+            </a>
+
+        </header>
+
+        <!-- INDICADORES -->
+
+        <section class="indicadores">
+
+            <div class="card">
+                <p>Pendentes</p>
+                <h2 id="pendentes">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Confirmados</p>
+                <h2 id="confirmados">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Em produção</p>
+                <h2 id="emProducao">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Prontos</p>
+                <h2 id="prontos">0</h2>
+            </div>
+
+        </section>
+
+        <!-- LISTAGEM -->
+
+        <section class="painel">
+
+            <div class="form-grid filtros-encomendas">
+
+                <div class="campo">
+
+                    <label for="pesquisa">Pesquisar</label>
+
+                    <input
+                        type="search"
+                        id="pesquisa"
+                        placeholder="Cliente, produto ou pedido">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroStatus">Status</label>
+
+                    <select id="filtroStatus">
+
+                        <option value="">Todos os status</option>
+
+                        <option>Pendente</option>
+
+                        <option>Confirmado</option>
+
+                        <option>Em produção</option>
+
+                        <option>Pronto</option>
+
+                        <option>Entregue</option>
+
+                        <option>Cancelado</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="totalEncomendas"></p>
+
+            <p id="mensagemLista" role="status"></p>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Pedido</th>
+
+                            <th>Cliente</th>
+
+                            <th>Produtos</th>
+
+                            <th>Retirada</th>
+
+                            <th>Valor total</th>
+
+                            <th>Status</th>
+
+                            <th>Ações</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tabelaEncomendas"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL DE DETALHES -->
+
+    <dialog id="modalDetalhes"
+            aria-labelledby="tituloDetalhes">
+
+        <div class="modal-header">
+
+            <h2 id="tituloDetalhes">
+
+                Detalhes do pedido
+
+            </h2>
+
+            <button
+                type="button"
+                id="fecharModal"
+                aria-label="Fechar detalhes">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <!-- DADOS GERAIS -->
+
+        <section class="secao-detalhes">
+
+            <h3>Dados da encomenda</h3>
+
+            <div id="dadosEncomenda"
+                 class="detalhes-grid">
+            </div>
+
+        </section>
+
+        <!-- PRODUTOS -->
+
+        <section class="secao-detalhes">
+
+            <div class="cabecalho-detalhes-produtos">
+
+                <h3>Produtos da encomenda</h3>
+
+                <span id="quantidadeItens"></span>
+
+            </div>
+
+            <div id="itensEncomenda"></div>
+
+        </section>
+
+        <!-- FINANCEIRO -->
+
+        <section class="secao-detalhes">
+
+            <h3>Resumo financeiro</h3>
+
+            <div class="financeiro-detalhes">
+
+                <div>
+
+                    <p>Valor total</p>
+
+                    <strong id="detalheValorTotal">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <p>Entrada prevista (50%)</p>
+
+                    <strong id="detalheEntrada">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <p>Total pago</p>
+
+                    <strong id="detalhePago">
+                        —
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <p>Saldo restante</p>
+
+                    <strong id="detalheSaldo">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p id="situacaoFinanceira" role="status"></p>
+
+        </section>
+
+        <!-- CONTROLE DA PRODUÇÃO -->
+
+        <section class="controle-producao">
+
+            <h3>Gerenciamento da encomenda</h3>
+
+            <p id="statusAtual"></p>
+
+            <div class="botoes-producao">
+
+                <button
+                    type="button"
+                    id="iniciarProducao"
+                    class="btn-producao"
+                    disabled>
+
+                    Iniciar produção
+
+                </button>
+
+                <button
+                    type="button"
+                    id="marcarPronto"
+                    class="btn-pronto"
+                    disabled>
+
+                    Marcar como pronto
+
+                </button>
+
+                <button
+                    type="button"
+                    id="confirmarEntrega"
+                    class="btn-entrega"
+                    disabled>
+
+                    Confirmar entrega
+
+                </button>
+
+                <button
+                    type="button"
+                    id="gerarComprovante"
+                    class="btn-comprovante">
+
+                    Gerar comprovante
+
+                </button>
+
+                <button
+                    type="button"
+                    id="gerarFichaProducao"
+                    class="btn-ficha-producao">
+
+                    Ficha de produção
+
+                </button>
+
+                <button
+                    type="button"
+                    id="editarPedido"
+                    class="btn-editar">
+
+                    Editar encomenda
+
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelarPedido"
+                    class="btn-cancelar"
+                    data-admin
+                    hidden>
+
+                    Cancelar encomenda
+
+                </button>
+
+            </div>
+
+            <p id="mensagemStatus" role="status"></p>
+
+        </section>
+
+        <div class="acoes-formulario">
+
+            <button
+                type="button"
+                id="voltarModal"
+                class="btn-secundario">
+
+                Fechar
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <script src="/auth.js"></script>
+
+    <script src="/encomendas.js"></script>
+
+</body>
+
+</html>

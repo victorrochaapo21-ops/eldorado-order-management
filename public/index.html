@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+    <style>
+    html.verificando-sessao body {
+        visibility: hidden;
+    }
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema Eldorado</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="/auth.js"></script>
+<body>
+
+    <!-- Menu lateral -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>ELDORADO</h1>
+            <p>PANIFICADORA</p>
+        </div>
+
+        <nav>
+            <a href="/" class="ativo">Visão geral</a>
+            <a href="/nova-encomenda.html">Nova encomenda</a>
+            <a href="/encomendas.html">Encomendas</a>
+            <a href="/clientes.html">Clientes</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/financeiro.html">Financeiro</a>
+            <a href="/agenda.html">Agenda</a>
+            <a href="/historico.html" data-admin hidden>
+    Histórico
+</a>
+
+<a href="/configuracoes.html" data-admin hidden>
+    Configurações
+</a>
+        </nav>
+
+        <div class="status-sistema" id="statusSistema">
+            Conectando...
+        </div>
+
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="conteudo">
+
+        <header>
+            <h1>Painel de atendimento</h1>
+            <p>Gerenciamento de encomendas</p>
+        </header>
+
+        <!-- Indicadores -->
+        <section class="indicadores">
+
+            <div class="card">
+                <p>Total de pedidos</p>
+                <h2 id="totalPedidos">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Em produção</p>
+                <h2 id="emProducao">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Prontos</p>
+                <h2 id="prontos">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Confirmados</p>
+                <h2 id="confirmados">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Tabela de encomendas -->
+        <section class="painel">
+
+            <div class="painel-header">
+                <h2>Encomendas cadastradas</h2>
+
+                <button id="atualizar">
+                    Atualizar
+                </button>
+            </div>
+
+            <p id="mensagem" role="status"></p>
+
+            <div class="tabela-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Produtos</th>
+                            <th>Retirada</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaEncomendas">
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

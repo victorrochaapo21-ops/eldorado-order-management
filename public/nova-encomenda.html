@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nova Encomenda | Eldorado</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/nova-encomenda.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>ELDORADO</h1>
+            <p>PANIFICADORA</p>
+        </div>
+
+        <nav>
+
+            <a href="/">Visão geral</a>
+
+            <a href="/nova-encomenda.html" class="ativo">
+                Nova encomenda
+            </a>
+
+            <a href="/encomendas.html">Encomendas</a>
+
+            <a href="/clientes.html">Clientes</a>
+
+            <a href="/produtos.html">Produtos</a>
+
+            <a href="/financeiro.html">Financeiro</a>
+
+            <a href="/agenda.html">Agenda</a>
+
+            <a href="/historico.html" data-admin hidden>
+                Histórico
+            </a>
+
+            <a href="/configuracoes.html" data-admin hidden>
+                Configurações
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header>
+
+            <h1>Nova encomenda</h1>
+
+            <p>Registre um pedido com um ou mais produtos</p>
+
+        </header>
+
+        <form id="formEncomenda">
+
+            <!-- DADOS DO CLIENTE -->
+
+            <section class="painel formulario">
+
+                <h2>Dados do atendimento</h2>
+
+                <div class="campo">
+
+                    <label for="cliente_id">
+                        Cliente *
+                    </label>
+
+                    <select id="cliente_id" required>
+
+                        <option value="">
+                            Selecione o cliente
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+            <!-- PRODUTOS DA ENCOMENDA -->
+
+            <section class="painel formulario">
+
+                <div class="cabecalho-itens">
+
+                    <div>
+
+                        <h2>Produtos da encomenda</h2>
+
+                        <p id="contadorItens">
+                            Nenhum item adicionado
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="adicionarProduto"
+                        class="btn-principal"
+                        disabled>
+
+                        + Adicionar produto
+
+                    </button>
+
+                </div>
+
+                <div id="listaItens"></div>
+
+            </section>
+
+            <!-- DATA E HORÁRIO -->
+
+            <section class="painel formulario">
+
+                <h2>Data e horário de retirada</h2>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label for="data_retirada">
+                            Data *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="data_retirada"
+                            required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="hora_retirada">
+                            Horário *
+                        </label>
+
+                        <input
+                            type="time"
+                            id="hora_retirada"
+                            required>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- INFORMAÇÕES FINANCEIRAS -->
+
+            <section class="painel formulario">
+
+                <h2>Informações financeiras</h2>
+
+                <div class="total-encomenda">
+
+                    <p>Valor total da encomenda</p>
+
+                    <h2 id="valorTotal">
+                        R$ 0,00
+                    </h2>
+
+                </div>
+
+                <div class="resumo-financeiro">
+
+                    <div>
+
+                        <p>Entrada prevista (50%)</p>
+
+                        <h2 id="valorEntrada">
+                            R$ 0,00
+                        </h2>
+
+                    </div>
+
+                    <div>
+
+                        <p>Restante após a entrada</p>
+
+                        <h2 id="valorRestante">
+                            R$ 0,00
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <p id="mensagemForm" role="status"></p>
+
+            <div class="acoes-formulario">
+
+                <a href="/" class="btn-secundario">
+                    Voltar
+                </a>
+
+                <button
+                    type="submit"
+                    id="salvarEncomenda"
+                    class="btn-principal"
+                    disabled>
+
+                    Salvar encomenda
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- MODELO DE PRODUTO -->
+
+    <template id="modeloItem">
+
+        <article class="item-encomenda">
+
+            <div class="cabecalho-produto">
+
+                <h3 class="titulo-item">
+                    Produto
+                </h3>
+
+                <button
+                    type="button"
+                    class="btn-remover-item">
+
+                    Remover produto
+
+                </button>
+
+            </div>
+
+            <div class="form-grid">
+
+                <label class="campo campo-completo">
+
+                    Produto *
+
+                    <select data-campo="produto_id" required>
+
+                        <option value="">
+                            Selecione o produto
+                        </option>
+
+                    </select>
+
+                </label>
+
+                <label class="campo">
+
+                    Quantidade *
+
+                    <input
+                        type="number"
+                        data-campo="quantidade"
+                        min="1"
+                        step="1"
+                        value="1"
+                        required>
+
+                </label>
+
+                <label class="campo">
+
+                    Peso (kg)
+
+                    <input
+                        type="number"
+                        data-campo="peso"
+                        min="0.01"
+                        step="0.01">
+
+                </label>
+
+                <label class="campo">
+
+                    Sabor
+
+                    <input
+                        type="text"
+                        data-campo="sabor"
+                        placeholder="Ex.: Chocolate">
+
+                </label>
+
+                <label class="campo">
+
+                    Recheio
+
+                    <input
+                        type="text"
+                        data-campo="recheio"
+                        placeholder="Ex.: Brigadeiro">
+
+                </label>
+
+                <label class="campo campo-completo">
+
+                    Decoração
+
+                    <input
+                        type="text"
+                        data-campo="decoracao"
+                        placeholder="Tema, cores e detalhes">
+
+                </label>
+
+                <label class="campo campo-completo">
+
+                    Mensagem no bolo
+
+                    <input
+                        type="text"
+                        data-campo="mensagem_bolo"
+                        placeholder="Feliz aniversário!">
+
+                </label>
+
+                <label class="campo campo-completo">
+
+                    Observações
+
+                    <textarea
+                        data-campo="observacoes"
+                        rows="3"
+                        placeholder="Informações adicionais"></textarea>
+
+                </label>
+
+                <label class="campo campo-completo">
+
+                    Valor total deste produto (R$) *
+
+                    <input
+                        type="number"
+                        data-campo="valor_total"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="0,00"
+                        required>
+
+                    <small>
+                        Informe o valor de todas as unidades
+                        deste produto.
+                    </small>
+
+                </label>
+
+            </div>
+
+            <div class="subtotal-item">
+
+                <span>Subtotal do produto</span>
+
+                <strong class="valor-subtotal">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+        </article>
+
+    </template>
+
+    <script src="/auth.js"></script>
+
+    <script src="/nova-encomenda.js"></script>
+
+</body>
+
+</html>

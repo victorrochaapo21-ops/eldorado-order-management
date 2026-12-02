@@ -1,0 +1,93 @@
+
+html.verificando-sessao body {
+    visibility: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.produtos-financeiro {
+    min-width: 180px;
+    max-width: 300px;
+    overflow-wrap: anywhere;
+}
+
+.produtos-financeiro div {
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.produtos-financeiro div + div {
+    border-top: 1px dashed #ded6ca;
+}
+
+#modalPagamento {
+    width: min(850px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+#produtosPagamento {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.item-financeiro {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px;
+    background: #faf8f4;
+    border: 1px solid #e4dcd0;
+    border-radius: 6px;
+}
+
+.item-financeiro span {
+    overflow-wrap: anywhere;
+}
+
+.item-financeiro strong {
+    color: #785334;
+    white-space: nowrap;
+}
+
+#clientePagamento {
+    color: #785334;
+    font-weight: bold;
+}
+
+#totalResultados {
+    font-size: 13px;
+    color: #88786a;
+    margin: 15px 0;
+}
+
+#mensagemPagamento {
+    line-height: 1.5;
+}
+
+#formPagamento button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media screen and (max-width: 600px) {
+
+    #modalPagamento {
+        padding: 15px;
+    }
+
+    .item-financeiro {
+        flex-wrap: wrap;
+    }
+
+    .produtos-financeiro {
+        min-width: 150px;
+    }
+
+}

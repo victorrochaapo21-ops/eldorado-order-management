@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ficha de produção | Eldorado</title>
+
+    <link rel="stylesheet" href="/producao.css">
+
+</head>
+
+<body>
+
+    <div class="barra-acoes">
+
+        <button type="button" id="voltar">
+            Voltar
+        </button>
+
+        <button type="button" id="imprimir" disabled>
+            Imprimir ficha / PDF
+        </button>
+
+    </div>
+
+    <p id="mensagem" role="status"></p>
+
+    <main id="fichaProducao" hidden>
+
+        <!-- CABEÇALHO -->
+
+        <header class="cabecalho">
+
+            <h1>ELDORADO</h1>
+
+            <p class="subtitulo">PANIFICADORA</p>
+
+            <hr>
+
+            <h2>FICHA DE PRODUÇÃO</h2>
+
+            <h2 id="numeroPedido"></h2>
+
+        </header>
+
+        <p id="avisoStatus"
+           class="aviso-status"
+           hidden>
+        </p>
+
+        <!-- RETIRADA -->
+
+        <section class="retirada">
+
+            <p>DATA E HORÁRIO LIMITE</p>
+
+            <h2 id="dataRetirada"></h2>
+
+            <h2 id="horaRetirada"></h2>
+
+        </section>
+
+        <!-- DADOS GERAIS -->
+
+        <section>
+
+            <h3>Informações da encomenda</h3>
+
+            <div id="dadosProducao"
+                 class="dados-grid">
+            </div>
+
+        </section>
+
+        <hr>
+
+        <!-- PROGRESSO GERAL -->
+
+        <section class="progresso-geral">
+
+            <div class="cabecalho-progresso">
+
+                <h3>Progresso geral da produção</h3>
+
+                <strong id="percentualProgresso">
+                    0%
+                </strong>
+
+            </div>
+
+            <div class="barra-progresso">
+
+                <div id="progresso"></div>
+
+            </div>
+
+            <p id="textoProgresso">
+                0 de 0 etapas concluídas
+            </p>
+
+            <p class="aviso-checklist">
+                As marcações desta ficha são temporárias
+                e não alteram o status da encomenda.
+            </p>
+
+        </section>
+
+        <hr>
+
+        <!-- PRODUTOS -->
+
+        <section class="secao-produtos">
+
+            <div class="cabecalho-produtos">
+
+                <h3>Produtos para fabricação</h3>
+
+                <span id="quantidadeItens"></span>
+
+            </div>
+
+            <div id="listaProdutos"></div>
+
+        </section>
+
+        <hr>
+
+        <!-- RESPONSÁVEL -->
+
+        <section class="secao-responsavel">
+
+            <h3>Responsável pela produção</h3>
+
+            <label for="responsavel">
+                Nome do funcionário
+            </label>
+
+            <input type="text"
+                   id="responsavel"
+                   placeholder="Nome do responsável">
+
+            <label for="dataConclusao">
+                Data de conclusão
+            </label>
+
+            <input type="date"
+                   id="dataConclusao">
+
+            <div class="assinatura">
+
+                <div class="linha-assinatura"></div>
+
+                <p>Assinatura do responsável</p>
+
+            </div>
+
+        </section>
+
+        <hr>
+
+        <!-- RODAPÉ -->
+
+        <footer>
+
+            <p id="dataEmissao"></p>
+
+            <strong>
+                Documento de uso interno
+            </strong>
+
+            <p>Panificadora Eldorado</p>
+
+        </footer>
+
+    </main>
+
+    <script src="/auth.js"></script>
+
+    <script src="/producao.js"></script>
+
+</body>
+
+</html>
